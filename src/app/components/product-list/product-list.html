@@ -1,0 +1,178 @@
+<div class="page-container">
+
+    <div class="page-header">
+
+        <div>
+            <h1>Product Management</h1>
+            <p>Angular HttpClient & API Integration Demo</p>
+        </div>
+
+        <button type="button" class="add-button" (click)="addProduct()">
+            + Add Product
+        </button>
+
+    </div>
+
+
+    <!-- Search -->
+
+    <div class="search-section">
+
+        <input type="text" placeholder="Search products..." [(ngModel)]="searchText" (keyup.enter)="searchProducts()">
+
+        <button type="button" class="search-button" (click)="searchProducts()">
+            Search
+        </button>
+
+        <button type="button" class="reset-button" (click)="loadProducts()">
+            Reset
+        </button>
+
+    </div>
+
+
+    <!-- Error -->
+
+    @if (errorMessage) {
+
+    <div class="error-message">
+
+        {{ errorMessage }}
+
+    </div>
+
+    }
+
+
+    <!-- Selected Product -->
+
+    @if (selectedProduct) {
+
+    <div class="selected-product">
+
+        <div>
+
+            <h3>
+                Selected Product
+            </h3>
+
+            <p>
+                <strong>ID:</strong>
+                {{ selectedProduct.id }}
+            </p>
+
+            <p>
+                <strong>Name:</strong>
+                {{ selectedProduct.title }}
+            </p>
+
+            <p>
+                <strong>Price:</strong>
+                ${{ selectedProduct.price }}
+            </p>
+
+        </div>
+
+        <button type="button" class="close-button" (click)="clearSelectedProduct()">
+
+            ×
+
+        </button>
+
+    </div>
+
+    }
+
+
+    <!-- Products -->
+
+    @if (products && products.length > 0) {
+
+    <div class="products-grid">
+
+        @for (product of products; track product.id) {
+
+        <div class="product-card">
+
+            <div class="product-image-wrapper">
+
+                <img [src]="product.thumbnail" [alt]="product.title" class="product-image">
+
+            </div>
+
+            <div class="product-content">
+
+                <span class="category">
+                    {{ product.category }}
+                </span>
+
+                <h3>
+                    {{ product.title }}
+                </h3>
+
+                <p class="description">
+                    {{ product.description }}
+                </p>
+
+                <div class="product-info">
+
+                    <span class="price">
+                        ${{ product.price }}
+                    </span>
+
+                    <span class="rating">
+                        ⭐ {{ product.rating }}
+                    </span>
+
+                </div>
+
+                <div class="product-actions">
+
+                    <button type="button" class="view-button" (click)="getProductById(product.id)">
+
+                        View
+
+                    </button>
+
+                    <button type="button" class="update-button" (click)="updateProduct(product)">
+
+                        Update
+
+                    </button>
+
+                    <button type="button" class="delete-button" (click)="deleteProduct(product)">
+
+                        Delete
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        }
+
+    </div>
+
+    }
+
+
+    <!-- No products -->
+
+    @if (isLoaded && (!products || products.length === 0)) {
+
+    <div class="no-products">
+
+        <h3>No products found</h3>
+
+        <p>
+            Try searching for another product.
+        </p>
+
+    </div>
+
+    }
+
+</div>
